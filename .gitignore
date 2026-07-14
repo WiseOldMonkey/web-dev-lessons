@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+.vscode/*.log
+
+# Never commit real secrets if a .env file gets added later
+.env
+.env.local
+
+# Dependencies, if any tooling gets added later
+node_modules/

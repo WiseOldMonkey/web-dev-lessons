@@ -1,0 +1,469 @@
+<title>How a Website Fits Together</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --border: #d7dbe2;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --accent: #2f5fdb;
+
+    --cat-frontend: #2f5fdb;
+    --cat-frontend-bg: #e9eefc;
+    --cat-hosting: #16825d;
+    --cat-hosting-bg: #e3f3ec;
+    --cat-domain: #a8560f;
+    --cat-domain-bg: #faeee1;
+    --cat-database: #7440b8;
+    --cat-database-bg: #f0e9fa;
+    --cat-security: #b3261e;
+    --cat-security-bg: #fbe9e8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151c;
+      --surface: #181d26;
+      --surface-2: #1f2530;
+      --border: #2b3240;
+      --text: #e8eaf0;
+      --muted: #9aa4b5;
+      --accent: #6f93ee;
+
+      --cat-frontend: #7d9df2;
+      --cat-frontend-bg: #1b2438;
+      --cat-hosting: #4fc394;
+      --cat-hosting-bg: #16281f;
+      --cat-domain: #e0a05c;
+      --cat-domain-bg: #2c2013;
+      --cat-database: #b28ae8;
+      --cat-database-bg: #251b32;
+      --cat-security: #e8776f;
+      --cat-security-bg: #301917;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151c;
+    --surface: #181d26;
+    --surface-2: #1f2530;
+    --border: #2b3240;
+    --text: #e8eaf0;
+    --muted: #9aa4b5;
+    --accent: #6f93ee;
+    --cat-frontend: #7d9df2;
+    --cat-frontend-bg: #1b2438;
+    --cat-hosting: #4fc394;
+    --cat-hosting-bg: #16281f;
+    --cat-domain: #e0a05c;
+    --cat-domain-bg: #2c2013;
+    --cat-database: #b28ae8;
+    --cat-database-bg: #251b32;
+    --cat-security: #e8776f;
+    --cat-security-bg: #301917;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --border: #d7dbe2;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --accent: #2f5fdb;
+    --cat-frontend: #2f5fdb;
+    --cat-frontend-bg: #e9eefc;
+    --cat-hosting: #16825d;
+    --cat-hosting-bg: #e3f3ec;
+    --cat-domain: #a8560f;
+    --cat-domain-bg: #faeee1;
+    --cat-database: #7440b8;
+    --cat-database-bg: #f0e9fa;
+    --cat-security: #b3261e;
+    --cat-security-bg: #fbe9e8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  /* ---- Legend ---- */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 48px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    padding: 5px 10px 5px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  /* ---- Diagram ---- */
+  .diagram {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .row {
+    display: grid;
+    gap: 14px;
+  }
+  .row-browser { grid-template-columns: 1fr; }
+  .row-domain { grid-template-columns: 1fr; }
+  .row-core { grid-template-columns: 1.1fr 1fr; }
+  .row-behind { grid-template-columns: 1fr 1fr 1fr; }
+
+  @media (max-width: 720px) {
+    .row-core, .row-behind { grid-template-columns: 1fr; }
+  }
+
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: ui-monospace, "SF Mono", monospace;
+  }
+  .arrow-down {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: -2px 0;
+    letter-spacing: 0.02em;
+  }
+  .arrow-down::before {
+    content: "↓";
+    display: block;
+    font-size: 18px;
+    color: var(--border);
+  }
+
+  .node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .node::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    border-radius: 10px 0 0 10px;
+    background: var(--node-color);
+  }
+  .node-inner { padding-left: 10px; }
+
+  .node-label {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--node-color);
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .node h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-family: Georgia, "Iowan Old Style", serif;
+  }
+  .node p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .node .analogy {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--node-bg);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .node .analogy b {
+    color: var(--node-color);
+  }
+
+  .n-frontend { --node-color: var(--cat-frontend); --node-bg: var(--cat-frontend-bg); }
+  .n-hosting  { --node-color: var(--cat-hosting);  --node-bg: var(--cat-hosting-bg); }
+  .n-domain   { --node-color: var(--cat-domain);   --node-bg: var(--cat-domain-bg); }
+  .n-database { --node-color: var(--cat-database); --node-bg: var(--cat-database-bg); }
+  .n-security { --node-color: var(--cat-security); --node-bg: var(--cat-security-bg); }
+
+  .security-wrap {
+    border: 1.5px dashed var(--cat-security);
+    border-radius: 14px;
+    padding: 16px;
+    position: relative;
+    margin-top: 6px;
+  }
+  .security-tag {
+    position: absolute;
+    top: -12px;
+    left: 16px;
+    background: var(--bg);
+    padding: 0 8px;
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cat-security);
+    font-weight: 600;
+  }
+
+  /* ---- Sequence ---- */
+  h2 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 22px;
+    margin: 0 0 6px;
+  }
+  .section-lede {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 24px;
+    max-width: 62ch;
+  }
+
+  .sequence {
+    display: grid;
+    gap: 0;
+    counter-reset: step;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    counter-increment: step;
+    font-family: ui-monospace, "SF Mono", monospace;
+    color: var(--accent);
+    font-size: 14px;
+    padding-top: 2px;
+  }
+  .step-num::before {
+    content: counter(step, decimal-leading-zero);
+  }
+  .step h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+  .step p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 68ch;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-family: ui-monospace, "SF Mono", monospace;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Website Fundamentals · Map 01</p>
+    <h1>How the pieces of a website fit together</h1>
+    <p class="lede">
+      Every website — from a one-page portfolio to a shop — is made of the same five kinds of parts.
+      This map shows what each one does and how a visitor's request travels through them.
+    </p>
+  </header>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--cat-frontend)"></i>Frontend (what visitors see)</span>
+    <span><i class="dot" style="background:var(--cat-hosting)"></i>Hosting (where files live)</span>
+    <span><i class="dot" style="background:var(--cat-domain)"></i>Domain &amp; DNS (the address)</span>
+    <span><i class="dot" style="background:var(--cat-database)"></i>Database (saved data)</span>
+    <span><i class="dot" style="background:var(--cat-security)"></i>Security (protects all of it)</span>
+  </div>
+
+  <div class="diagram">
+
+    <div class="row row-browser">
+      <div class="node n-frontend">
+        <div class="node-inner">
+          <p class="node-label">Step 0 · The visitor</p>
+          <h3>A person's browser</h3>
+          <p>Someone types your web address (or clicks a link) into Chrome, Safari, or any browser. This is where every visit begins and ends.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">types "yoursite.com"</div>
+
+    <div class="row row-domain">
+      <div class="node n-domain">
+        <div class="node-inner">
+          <p class="node-label">Domain &amp; DNS</p>
+          <h3>The address book</h3>
+          <p>A <b>domain</b> (like <code>yoursite.com</code>) is a name you rent from a <b>registrar</b>. <b>DNS</b> is the internet's phonebook — it looks up that name and returns the actual location of your host.</p>
+          <div class="analogy"><b>Think of it like:</b> a business's street address. The domain is the name on the sign; DNS is the postal service that knows which building that name points to.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">DNS points to your host</div>
+
+    <div class="row row-core">
+      <div class="node n-hosting">
+        <div class="node-inner">
+          <p class="node-label">Hosting</p>
+          <h3>The computer that's always on</h3>
+          <p>A <b>host</b> is a server that stores your site's files and hands them to anyone who asks, 24/7. Beginner-friendly hosts (Netlify, Vercel, GitHub Pages) also handle HTTPS and updates for you automatically.</p>
+          <div class="analogy"><b>Think of it like:</b> a storefront that never closes — it just hands out copies of your files to every visitor.</div>
+        </div>
+      </div>
+      <div class="node n-frontend">
+        <div class="node-inner">
+          <p class="node-label">Frontend</p>
+          <h3>HTML, CSS, JS &amp; media</h3>
+          <p>The actual files being served: HTML (structure), CSS (style), JavaScript (interactivity), plus images and 3D/animation assets. This is the part you and your friend hand-build first.</p>
+          <div class="analogy"><b>Think of it like:</b> the building itself — the layout (HTML), the paint and decor (CSS), the working doors and lights (JS), and the artwork on the walls (images/3D).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-down">page may ask for saved data</div>
+
+    <div class="row row-behind">
+      <div class="node n-database">
+        <div class="node-inner">
+          <p class="node-label">Database</p>
+          <h3>Where data is saved</h3>
+          <p>Only needed once your site remembers things — contact form messages, comments, accounts. A managed service (Supabase, Firebase) stores this so you don't run your own database server.</p>
+          <div class="analogy"><b>Think of it like:</b> a filing cabinet the storefront can reach into, but visitors can't open directly.</div>
+        </div>
+      </div>
+      <div class="node n-security">
+        <div class="node-inner">
+          <p class="node-label">Security</p>
+          <h3>HTTPS &amp; secrets</h3>
+          <p>A certificate encrypts traffic between browser and host (the padlock icon). Separately, any secret keys your database needs must stay out of frontend code — anything sent to the browser is visible to anyone.</p>
+          <div class="analogy"><b>Think of it like:</b> a locked delivery van (HTTPS) and never taping the filing cabinet key to the shop window (secrets).</div>
+        </div>
+      </div>
+      <div class="node n-security">
+        <div class="node-inner">
+          <p class="node-label">Security</p>
+          <h3>Trusting input</h3>
+          <p>Anything a visitor types (a form, a comment) should be treated as untrusted until checked — this is what prevents attacks like XSS and injection, where someone tries to sneak code into your data instead of plain text.</p>
+          <div class="analogy"><b>Think of it like:</b> checking ID at the door instead of assuming everyone who walks in is who they say.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <section>
+    <h2>What actually happens when someone visits your site</h2>
+    <p class="section-lede">The diagram above shows the parts. This is the order they act in, every single time someone loads your page.</p>
+    <div class="sequence">
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>Visitor enters your address</h4>
+          <p>They type <code>yoursite.com</code> or click a link. The browser needs to turn that name into a real network location.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>DNS looks up the address</h4>
+          <p>The browser asks DNS "where does yoursite.com live?" and gets back the address of your hosting provider.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>A secure connection opens</h4>
+          <p>Browser and host agree on encryption (HTTPS) before any content is exchanged — this is the padlock appearing in the address bar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>The host sends your files</h4>
+          <p>HTML arrives first, then the browser requests the CSS, JavaScript, images, and any 3D assets that page references.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>The browser builds the page</h4>
+          <p>It reads the HTML for structure, applies the CSS for style, and runs the JavaScript — this is when animations and interactivity switch on.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div>
+          <h4>(Optional) the page talks to a database</h4>
+          <p>If the visitor submits a form or loads saved content, the frontend sends a request to your database service and displays what comes back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>website-map.html · start here, then build one box at a time</footer>
+</div>

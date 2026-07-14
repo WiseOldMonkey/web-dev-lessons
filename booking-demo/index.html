@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a Slot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Book an appointment</h1>
+    <p class="lede">Pick an open slot below. Slots already taken are greyed out.</p>
+
+    <div id="slots" class="slots">
+      <p class="status">Loading available times…</p>
+    </div>
+
+    <form id="booking-form" class="booking-form hidden">
+      <p class="chosen">You're booking: <strong id="chosen-slot"></strong></p>
+      <label>
+        Name
+        <input type="text" id="name" required />
+      </label>
+      <label>
+        Email
+        <input type="email" id="email" required />
+      </label>
+      <button type="submit">Confirm booking</button>
+      <p id="form-message" class="status"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

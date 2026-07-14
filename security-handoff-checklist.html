@@ -1,0 +1,208 @@
+<title>Security &amp; Handoff Checklist</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --border: #d7dbe2;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --accent: #2f5fdb;
+    --cat-code: #2f5fdb; --cat-code-bg: #e9eefc;
+    --cat-handoff: #16825d; --cat-handoff-bg: #e3f3ec;
+    --cat-legal: #a8560f; --cat-legal-bg: #faeee1;
+    --cat-after: #7440b8; --cat-after-bg: #f0e9fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151c; --surface: #181d26; --surface-2: #1f2530; --border: #2b3240;
+      --text: #e8eaf0; --muted: #9aa4b5; --accent: #6f93ee;
+      --cat-code: #7d9df2; --cat-code-bg: #1b2438;
+      --cat-handoff: #4fc394; --cat-handoff-bg: #16281f;
+      --cat-legal: #e0a05c; --cat-legal-bg: #2c2013;
+      --cat-after: #b28ae8; --cat-after-bg: #251b32;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151c; --surface: #181d26; --surface-2: #1f2530; --border: #2b3240;
+    --text: #e8eaf0; --muted: #9aa4b5; --accent: #6f93ee;
+    --cat-code: #7d9df2; --cat-code-bg: #1b2438;
+    --cat-handoff: #4fc394; --cat-handoff-bg: #16281f;
+    --cat-legal: #e0a05c; --cat-legal-bg: #2c2013;
+    --cat-after: #b28ae8; --cat-after-bg: #251b32;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eceef2; --border: #d7dbe2;
+    --text: #1b222c; --muted: #5b6472; --accent: #2f5fdb;
+    --cat-code: #2f5fdb; --cat-code-bg: #e9eefc;
+    --cat-handoff: #16825d; --cat-handoff-bg: #e3f3ec;
+    --cat-legal: #a8560f; --cat-legal-bg: #faeee1;
+    --cat-after: #7440b8; --cat-after-bg: #f0e9fa;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  header { margin-bottom: 36px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 12px;
+    text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .lede { color: var(--muted); font-size: 15.5px; max-width: 65ch; margin: 0; }
+
+  .disclaimer {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cat-legal);
+    background: var(--cat-legal-bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .disclaimer b { color: var(--cat-legal); }
+
+  section { margin-top: 44px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px;
+  }
+  h2 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 20px; margin: 0; color: var(--sec-color);
+  }
+  .section-tag {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--sec-color); background: var(--sec-bg);
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .section-lede { color: var(--muted); font-size: 14px; margin: 8px 0 18px; max-width: 65ch; }
+
+  .s-code    { --sec-color: var(--cat-code);    --sec-bg: var(--cat-code-bg); }
+  .s-handoff { --sec-color: var(--cat-handoff); --sec-bg: var(--cat-handoff-bg); }
+  .s-legal   { --sec-color: var(--cat-legal);   --sec-bg: var(--cat-legal-bg); }
+  .s-after   { --sec-color: var(--cat-after);   --sec-bg: var(--cat-after-bg); }
+
+  .checklist {
+    display: grid; gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .item {
+    background: var(--surface);
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    align-items: start;
+    font-size: 14.5px;
+  }
+  .item input[type="checkbox"] {
+    width: 17px; height: 17px; margin-top: 2px;
+    accent-color: var(--sec-color);
+  }
+  .item label { cursor: pointer; }
+  .item .note { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; font-family: ui-monospace, "SF Mono", monospace;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Website Fundamentals · Map 03</p>
+    <h1>Security &amp; handoff checklist</h1>
+    <p class="lede">
+      Work through this before the booking site (or anything built from it) goes to a real
+      paying company. Checking a box doesn't save between visits — treat this as a page to
+      go through together, not a tracker.
+    </p>
+    <div class="disclaimer">
+      <b>Not legal advice.</b> The "Legal &amp; business" section reflects general, Australia-oriented
+      information as of mid-2026 and simplifies real law. Privacy Act small-business exemptions
+      in particular are under active government review — verify current status at
+      <code>oaic.gov.au</code>, and have a solicitor review anything before it's relied on commercially.
+    </div>
+  </header>
+
+  <section class="s-code">
+    <div class="section-head">
+      <h2>Code &amp; app security</h2>
+      <span class="section-tag">Before it's sellable</span>
+    </div>
+    <p class="section-lede">Things that should be true of the code itself, regardless of who buys it.</p>
+    <div class="checklist">
+      <div class="item"><input type="checkbox" id="c1"><label for="c1">Every client-side check (required fields, formats) is duplicated as a database rule — the browser check is UX only, never the real enforcement.</label></div>
+      <div class="item"><input type="checkbox" id="c2"><label for="c2">No user-submitted text is ever inserted with <code>innerHTML</code> — use <code>textContent</code> to avoid XSS.<span class="note">If a "notes" field gets added later, this is exactly where it'd bite.</span></label></div>
+      <div class="item"><input type="checkbox" id="c3"><label for="c3">Row Level Security is enabled on every table, and tested using the public anon key specifically — not just verified while logged in as admin.</label></div>
+      <div class="item"><input type="checkbox" id="c4"><label for="c4">The public booking form has basic spam protection (a honeypot field, or Cloudflare Turnstile/reCAPTCHA).</label></div>
+      <div class="item"><input type="checkbox" id="c5"><label for="c5">No admin action (viewing, cancelling bookings) is possible without real authentication — not a hidden URL, not a shared password.</label></div>
+      <div class="item"><input type="checkbox" id="c6"><label for="c6">The <code>service_role</code> key does not appear anywhere in files that ship to the browser. Grep the repo for it before every deploy.</label></div>
+      <div class="item"><input type="checkbox" id="c7"><label for="c7">Third-party libraries are pinned to an exact version (not a moving tag like <code>@2</code>) so they can't silently change under the client.</label></div>
+      <div class="item"><input type="checkbox" id="c8"><label for="c8">HTTPS is enforced end to end — confirm the padlock shows on the live domain, not just the default host subdomain.</label></div>
+    </div>
+  </section>
+
+  <section class="s-handoff">
+    <div class="section-head">
+      <h2>Before handoff</h2>
+      <span class="section-tag">The moment of sale</span>
+    </div>
+    <p class="section-lede">The company should own its own infrastructure from day one — not depend on your personal accounts.</p>
+    <div class="checklist">
+      <div class="item"><input type="checkbox" id="h1"><label for="h1">The company has created its own Supabase project — not reusing your dev/test project.</label></div>
+      <div class="item"><input type="checkbox" id="h2"><label for="h2">The company has its own GitHub account or organisation holding the repo.</label></div>
+      <div class="item"><input type="checkbox" id="h3"><label for="h3">The domain is registered in the company's name and payment details, not yours.</label></div>
+      <div class="item"><input type="checkbox" id="h4"><label for="h4">Test data and test bookings are deleted from the production database before go-live.</label></div>
+      <div class="item"><input type="checkbox" id="h5"><label for="h5">Fresh API keys are generated for the production project — old dev keys retired.</label></div>
+      <div class="item"><input type="checkbox" id="h6"><label for="h6">A short written agreement is signed before final delivery (see the SOW template).</label></div>
+    </div>
+  </section>
+
+  <section class="s-legal">
+    <div class="section-head">
+      <h2>Legal &amp; business — Australia</h2>
+      <span class="section-tag">General info, not advice</span>
+    </div>
+    <p class="section-lede">Worth being aware of before selling a website that collects personal information to an Australian company.</p>
+    <div class="checklist">
+      <div class="item"><input type="checkbox" id="l1"><label for="l1">Checked whether the buying company falls under the Privacy Act 1988 small-business exemption (roughly, under $3M annual turnover) or an exception to it — this threshold is under government review, so re-check current status.</label></div>
+      <div class="item"><input type="checkbox" id="l2"><label for="l2">A privacy policy is published on the site once it collects names/emails, regardless of exemption status — good practice either way.</label></div>
+      <div class="item"><input type="checkbox" id="l3"><label for="l3">Data storage region considered: an Australian Supabase region avoids the cross-border-disclosure question (APP 8) entirely; an overseas region means that transfer should be disclosed.</label></div>
+      <div class="item"><input type="checkbox" id="l4"><label for="l4">If booking confirmation or marketing emails are ever added, they comply with the Spam Act 2003 — consent plus a working unsubscribe.</label></div>
+      <div class="item"><input type="checkbox" id="l5"><label for="l5">If the same contract template gets reused for every client, aware that Australian Consumer Law's unfair contract terms regime can apply to small-business counterparties (since Nov 2023) — avoid one-sided boilerplate.</label></div>
+      <div class="item"><input type="checkbox" id="l6"><label for="l6">Basic accessibility addressed (alt text, colour contrast, keyboard navigation) — Australia has real Disability Discrimination Act precedent for inaccessible business websites.</label></div>
+      <div class="item"><input type="checkbox" id="l7"><label for="l7">An ABN is registered before invoicing clients, to invoice properly and avoid clients withholding tax.</label></div>
+    </div>
+  </section>
+
+  <section class="s-after">
+    <div class="section-head">
+      <h2>After handoff</h2>
+      <span class="section-tag">Now the company's job</span>
+    </div>
+    <p class="section-lede">Make sure these land explicitly on the company's side, not silently on yours.</p>
+    <div class="checklist">
+      <div class="item"><input type="checkbox" id="a1"><label for="a1">Someone at the company is named as responsible for renewing the domain and watching Supabase free-tier limits.</label></div>
+      <div class="item"><input type="checkbox" id="a2"><label for="a2">Backups discussed explicitly — the free tier may not include point-in-time recovery.</label></div>
+      <div class="item"><input type="checkbox" id="a3"><label for="a3">A support/maintenance arrangement exists beyond the initial warranty window, or its absence is stated clearly in writing.</label></div>
+    </div>
+  </section>
+
+  <footer>security-handoff-checklist.html · pairs with SOW-template.md</footer>
+</div>

@@ -1,0 +1,355 @@
+<title>Git, GitHub & GitHub Pages</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --border: #d7dbe2;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --accent: #2f5fdb;
+
+    --cat-local: #2f5fdb;   --cat-local-bg: #e9eefc;
+    --cat-git: #a8560f;     --cat-git-bg: #faeee1;
+    --cat-github: #7440b8;  --cat-github-bg: #f0e9fa;
+    --cat-pages: #16825d;   --cat-pages-bg: #e3f3ec;
+    --cat-security: #b3261e; --cat-security-bg: #fbe9e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151c; --surface: #181d26; --surface-2: #1f2530; --border: #2b3240;
+      --text: #e8eaf0; --muted: #9aa4b5; --accent: #6f93ee;
+      --cat-local: #7d9df2;  --cat-local-bg: #1b2438;
+      --cat-git: #e0a05c;    --cat-git-bg: #2c2013;
+      --cat-github: #b28ae8; --cat-github-bg: #251b32;
+      --cat-pages: #4fc394;  --cat-pages-bg: #16281f;
+      --cat-security: #e8776f; --cat-security-bg: #301917;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151c; --surface: #181d26; --surface-2: #1f2530; --border: #2b3240;
+    --text: #e8eaf0; --muted: #9aa4b5; --accent: #6f93ee;
+    --cat-local: #7d9df2;  --cat-local-bg: #1b2438;
+    --cat-git: #e0a05c;    --cat-git-bg: #2c2013;
+    --cat-github: #b28ae8; --cat-github-bg: #251b32;
+    --cat-pages: #4fc394;  --cat-pages-bg: #16281f;
+    --cat-security: #e8776f; --cat-security-bg: #301917;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eceef2; --border: #d7dbe2;
+    --text: #1b222c; --muted: #5b6472; --accent: #2f5fdb;
+    --cat-local: #2f5fdb;  --cat-local-bg: #e9eefc;
+    --cat-git: #a8560f;    --cat-git-bg: #faeee1;
+    --cat-github: #7440b8; --cat-github-bg: #f0e9fa;
+    --cat-pages: #16825d;  --cat-pages-bg: #e3f3ec;
+    --cat-security: #b3261e; --cat-security-bg: #fbe9e8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  header { margin-bottom: 40px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px;
+    text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .lede { color: var(--muted); font-size: 16px; max-width: 64ch; margin: 0; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 48px; }
+  .legend span {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-family: ui-monospace, "SF Mono", monospace;
+    padding: 5px 10px 5px 8px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  h2 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 22px; margin: 0 0 6px;
+  }
+  .section-lede { color: var(--muted); font-size: 14.5px; margin: 0 0 24px; max-width: 64ch; }
+  section { margin-bottom: 56px; }
+
+  /* ---- Diagram: three computers/places with an arrow flow ---- */
+  .places {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .places { grid-template-columns: 1fr; }
+    .flow-arrow { transform: rotate(90deg); margin: 4px 0; }
+  }
+
+  .place {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .place::before {
+    content: "";
+    position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    border-radius: 10px 0 0 10px;
+    background: var(--node-color);
+  }
+  .place-inner { padding-left: 10px; }
+  .place-label {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--node-color); margin: 0 0 6px; font-weight: 600;
+  }
+  .place h3 { margin: 0 0 6px; font-size: 16.5px; font-family: Georgia, "Iowan Old Style", serif; }
+  .place p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .place .cmds { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .place code {
+    font-family: ui-monospace, "SF Mono", monospace;
+    background: var(--node-bg); color: var(--node-color);
+    padding: 3px 8px; border-radius: 5px; font-size: 12.5px;
+    display: inline-block; width: fit-content;
+  }
+
+  .p-local  { --node-color: var(--cat-local);  --node-bg: var(--cat-local-bg); }
+  .p-git    { --node-color: var(--cat-git);    --node-bg: var(--cat-git-bg); }
+  .p-github { --node-color: var(--cat-github); --node-bg: var(--cat-github-bg); }
+  .p-pages  { --node-color: var(--cat-pages);  --node-bg: var(--cat-pages-bg); }
+
+  .flow-arrow {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); gap: 4px;
+  }
+  .flow-arrow .glyph { font-size: 20px; color: var(--border); }
+  .flow-arrow .cap {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px; text-align: center; white-space: nowrap;
+  }
+
+  /* ---- Loop diagram ---- */
+  .loop {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    align-items: center;
+    margin-top: 8px;
+  }
+  @media (max-width: 780px) {
+    .loop { grid-template-columns: 1fr; }
+    .loop .glyph { transform: rotate(90deg); }
+  }
+  .loop-step {
+    text-align: center;
+    padding: 14px 8px;
+  }
+  .loop-step .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--cat-git-bg); color: var(--cat-git);
+    font-family: ui-monospace, "SF Mono", monospace; font-size: 13px; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .loop-step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .loop-step code { font-size: 12px; }
+  .loop .glyph { text-align: center; color: var(--border); font-size: 18px; }
+
+  /* ---- Vocab cards ---- */
+  .vocab {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .term code {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px; font-weight: 600; color: var(--cat-git);
+    display: block; margin-bottom: 6px;
+  }
+  .term p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* ---- Sequence ---- */
+  .sequence { display: grid; gap: 0; counter-reset: step; }
+  .step {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    counter-increment: step;
+    font-family: ui-monospace, "SF Mono", monospace;
+    color: var(--accent); font-size: 14px; padding-top: 2px;
+  }
+  .step-num::before { content: counter(step, decimal-leading-zero); }
+  .step h4 { margin: 0 0 4px; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+  .step code {
+    font-family: ui-monospace, "SF Mono", monospace;
+    background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 0.92em;
+  }
+
+  .callout {
+    border-radius: 10px; padding: 16px 18px; margin-top: 8px;
+    border: 1px solid color-mix(in srgb, var(--cat-security) 40%, var(--border));
+    background: var(--cat-security-bg);
+  }
+  .callout-tag {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    font-weight: 600; margin: 0 0 6px; color: var(--cat-security);
+  }
+  .callout p { margin: 0; font-size: 14px; color: var(--text); }
+
+  footer {
+    margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; font-family: ui-monospace, "SF Mono", monospace;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Website Fundamentals · Map 04</p>
+    <h1>Git, GitHub, and GitHub Pages</h1>
+    <p class="lede">
+      Three related but different things share the word "Git/GitHub" — this map separates them:
+      the tool on your computer, the website that stores a copy of your project, and the free
+      hosting feature that turns that copy into a live site.
+    </p>
+  </header>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--cat-local)"></i>Your computer</span>
+    <span><i class="dot" style="background:var(--cat-git)"></i>Git (the tool)</span>
+    <span><i class="dot" style="background:var(--cat-github)"></i>GitHub (the website)</span>
+    <span><i class="dot" style="background:var(--cat-pages)"></i>GitHub Pages (hosting)</span>
+  </div>
+
+  <section>
+    <h2>Four different things, one flow</h2>
+    <p class="section-lede">Files move left to right: from your machine, through Git's history-tracking, up to GitHub, and out to the public as a live site.</p>
+
+    <div class="places">
+      <div class="place p-local">
+        <div class="place-inner">
+          <p class="place-label">Your computer</p>
+          <h3>The project folder</h3>
+          <p>The actual files — <code>index.html</code>, <code>style.css</code>, <code>app.js</code> — sitting on your friend's laptop, editable in VS Code.</p>
+        </div>
+      </div>
+      <div class="flow-arrow"><span class="glyph">→</span><span class="cap">git add<br>git commit</span></div>
+      <div class="place p-git">
+        <div class="place-inner">
+          <p class="place-label">Git</p>
+          <h3>Local version history</h3>
+          <p>A program (not a website) that saves snapshots of your files over time, entirely on your own computer, before anything goes online.</p>
+          <div class="cmds"><code>git init</code><code>git add .</code><code>git commit -m "..."</code></div>
+        </div>
+      </div>
+      <div class="flow-arrow"><span class="glyph">→</span><span class="cap">git push</span></div>
+      <div class="place p-github">
+        <div class="place-inner">
+          <p class="place-label">GitHub</p>
+          <h3>A cloud copy + backup</h3>
+          <p>A website that stores a copy of your Git history online, so it's backed up and others (or another computer) can get it.</p>
+          <div class="cmds"><code>git remote add origin ...</code><code>git push</code></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place p-pages" style="margin-top: 14px;">
+      <div class="place-inner">
+        <p class="place-label">GitHub Pages</p>
+        <h3>Turns that repo into a live website</h3>
+        <p>A free feature of GitHub: point it at your repo, and it serves those HTML/CSS/JS files to anyone who visits the URL — no separate hosting sign-up needed. Every future <code>git push</code> automatically updates the live site within a minute or two.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The everyday loop, once it's set up</h2>
+    <p class="section-lede">This five-step cycle repeats every time he wants to change something — it's the only workflow he needs to memorize.</p>
+    <div class="loop">
+      <div class="loop-step"><div class="badge">1</div><p>Edit a file<br><code>style.css</code></p></div>
+      <div class="glyph">→</div>
+      <div class="loop-step"><div class="badge">2</div><p>Stage it<br><code>git add .</code></p></div>
+      <div class="glyph">→</div>
+      <div class="loop-step"><div class="badge">3</div><p>Commit it<br><code>git commit -m "..."</code></p></div>
+    </div>
+    <div class="loop">
+      <div class="loop-step"><div class="badge">4</div><p>Push it<br><code>git push</code></p></div>
+      <div class="glyph">→</div>
+      <div class="loop-step"><div class="badge">5</div><p>Pages redeploys<br>automatically</p></div>
+      <div class="glyph">↻</div>
+      <div class="loop-step"><p style="color: var(--muted); font-size: 13px;">…back to step 1<br>for the next change</p></div>
+      <div></div>
+      <div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vocabulary that'll come up</h2>
+    <div class="vocab">
+      <div class="term"><code>repository (repo)</code><p>The project folder, once Git is tracking it — the "thing" that lives both on your computer and on GitHub.</p></div>
+      <div class="term"><code>commit</code><p>A saved snapshot of your files at a point in time, with a short message describing what changed.</p></div>
+      <div class="term"><code>push / pull</code><p>Push sends your local commits up to GitHub. Pull brings down commits from GitHub to your computer — matters if he ever edits from two machines.</p></div>
+      <div class="term"><code>remote / origin</code><p>"Remote" means a copy of the repo living elsewhere. "Origin" is just the default nickname Git gives to the GitHub copy.</p></div>
+      <div class="term"><code>branch (main)</code><p>A named line of history. Nearly everything starts on one branch called <code>main</code> — enough to know for now.</p></div>
+      <div class="term"><code>.gitignore</code><p>A file listing things Git should never track or push — most importantly, secrets and local-only files.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Turning a repo into a live site with Pages</h2>
+    <p class="section-lede">The one-time setup, done from the GitHub website rather than the command line.</p>
+    <div class="sequence">
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>Push the project to GitHub</h4><p>Follow the "everyday loop" above at least once — Pages can't serve a repo that doesn't exist yet.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>Open the repo's Settings tab, then "Pages"</h4><p>In the sidebar of the repository on github.com.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>Choose the source</h4><p>Usually "Deploy from a branch," then pick <code>main</code> and the folder the site files live in (e.g. <code>/booking-demo</code> or <code>/root</code>).</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>GitHub builds and gives you a URL</h4><p>Something like <code>username.github.io/repo-name</code>, live within a minute or two.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>(Optional) attach the custom domain</h4><p>Back in the same Pages settings, enter the domain bought in Stage 6 (see <code>website-map.html</code>) and add the DNS record GitHub asks for at the registrar. This is where the Domain &amp; DNS map connects to this one.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div><h4>From here, it's just the loop</h4><p>Every future edit is: change a file, <code>git add</code>, <code>git commit</code>, <code>git push</code> — the live site updates itself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout">
+    <p class="callout-tag">Security reminder</p>
+    <p>Anything pushed to GitHub is there permanently in the project's history, even if later deleted — including in a public repo, visible to anyone. Never commit a <code>service_role</code> key or any secret; if one slips in by accident, treat it as compromised and regenerate it in Supabase rather than assuming a follow-up commit removing it is enough.</p>
+  </div>
+
+  <footer>github-basics-map.html · pairs with website-map.html and booking-demo/</footer>
+</div>

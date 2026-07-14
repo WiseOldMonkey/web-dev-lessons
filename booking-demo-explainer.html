@@ -1,0 +1,335 @@
+<title>Booking Demo, Explained</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #eceef2;
+    --border: #d7dbe2;
+    --text: #1b222c;
+    --muted: #5b6472;
+    --accent: #2f5fdb;
+
+    --cat-frontend: #2f5fdb;
+    --cat-frontend-bg: #e9eefc;
+    --cat-database: #7440b8;
+    --cat-database-bg: #f0e9fa;
+    --cat-security: #b3261e;
+    --cat-security-bg: #fbe9e8;
+
+    --code-bg: #1b222c;
+    --code-text: #dbe0ea;
+    --code-comment: #7d8798;
+    --code-keyword: #8fb2f7;
+    --code-string: #a8d4a0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151c;
+      --surface: #181d26;
+      --surface-2: #1f2530;
+      --border: #2b3240;
+      --text: #e8eaf0;
+      --muted: #9aa4b5;
+      --accent: #6f93ee;
+      --cat-frontend: #7d9df2;
+      --cat-frontend-bg: #1b2438;
+      --cat-database: #b28ae8;
+      --cat-database-bg: #251b32;
+      --cat-security: #e8776f;
+      --cat-security-bg: #301917;
+      --code-bg: #0d1016;
+      --code-text: #d7dce6;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151c; --surface: #181d26; --surface-2: #1f2530; --border: #2b3240;
+    --text: #e8eaf0; --muted: #9aa4b5; --accent: #6f93ee;
+    --cat-frontend: #7d9df2; --cat-frontend-bg: #1b2438;
+    --cat-database: #b28ae8; --cat-database-bg: #251b32;
+    --cat-security: #e8776f; --cat-security-bg: #301917;
+    --code-bg: #0d1016; --code-text: #d7dce6;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eceef2; --border: #d7dbe2;
+    --text: #1b222c; --muted: #5b6472; --accent: #2f5fdb;
+    --cat-frontend: #2f5fdb; --cat-frontend-bg: #e9eefc;
+    --cat-database: #7440b8; --cat-database-bg: #f0e9fa;
+    --cat-security: #b3261e; --cat-security-bg: #fbe9e8;
+    --code-bg: #1b222c; --code-text: #dbe0ea;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  header { margin-bottom: 44px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.15; margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .lede { color: var(--muted); font-size: 16px; max-width: 62ch; margin: 0; }
+
+  h2 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 22px; margin: 56px 0 6px;
+  }
+  h2:first-of-type { margin-top: 0; }
+  .section-lede { color: var(--muted); font-size: 14.5px; margin: 0 0 24px; max-width: 62ch; }
+
+  /* ---- File cards ---- */
+  .files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .file {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .file::before {
+    content: "";
+    position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+    border-radius: 10px 0 0 10px;
+    background: var(--file-color);
+  }
+  .file-name {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 13px; font-weight: 600; color: var(--file-color); margin: 0 0 6px;
+  }
+  .file p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .f-html, .f-css, .f-js { --file-color: var(--cat-frontend); }
+  .f-sql { --file-color: var(--cat-database); }
+  .f-md { --file-color: var(--muted); }
+
+  /* ---- Sequence (reused pattern from the map) ---- */
+  .sequence { display: grid; gap: 0; counter-reset: step; margin-bottom: 8px; }
+  .step {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    counter-increment: step;
+    font-family: ui-monospace, "SF Mono", monospace;
+    color: var(--accent); font-size: 14px; padding-top: 2px;
+  }
+  .step-num::before { content: counter(step, decimal-leading-zero); }
+  .step h4 { margin: 0 0 4px; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+  .step code { font-size: 13px; }
+
+  /* ---- Code blocks ---- */
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0 0;
+  }
+  .code-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 12px; color: var(--code-comment);
+  }
+  .code-block pre {
+    margin: 0;
+    padding: 16px;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+    font-size: 12.8px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .kw { color: var(--code-keyword); }
+  .str { color: var(--code-string); }
+  .cm { color: var(--code-comment); font-style: italic; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", monospace;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+
+  /* ---- Callouts ---- */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+  }
+  .callout-security { border-color: color-mix(in srgb, var(--cat-security) 40%, var(--border)); background: var(--cat-security-bg); }
+  .callout-database { border-color: color-mix(in srgb, var(--cat-database) 40%, var(--border)); background: var(--cat-database-bg); }
+  .callout-tag {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    font-weight: 600; margin: 0 0 6px;
+  }
+  .callout-security .callout-tag { color: var(--cat-security); }
+  .callout-database .callout-tag { color: var(--cat-database); }
+  .callout p { margin: 0; font-size: 14px; color: var(--text); }
+
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; font-family: ui-monospace, "SF Mono", monospace;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Website Fundamentals · Map 02</p>
+    <h1>The booking demo, piece by piece</h1>
+    <p class="lede">
+      This is the same booking system from <code>booking-demo/</code>, laid out so you can see
+      what each file does and how a booking travels from a click in the browser to a saved row
+      in the database — before we run any of it for real.
+    </p>
+  </header>
+
+  <h2>The five files</h2>
+  <p class="section-lede">Everything in <code>booking-demo/</code>, and which part of the earlier map each one belongs to.</p>
+  <div class="files">
+    <div class="file f-html">
+      <p class="file-name">index.html</p>
+      <p>The page structure — a list of slot buttons and a hidden form that appears once you pick one.</p>
+    </div>
+    <div class="file f-css">
+      <p class="file-name">style.css</p>
+      <p>Look and feel — greys out taken slots, styles the form.</p>
+    </div>
+    <div class="file f-js">
+      <p class="file-name">app.js</p>
+      <p>The logic — asks Supabase which slots are taken, and saves new bookings.</p>
+    </div>
+    <div class="file f-sql">
+      <p class="file-name">schema.sql</p>
+      <p>Run once inside Supabase — defines the table and who's allowed to read or write it.</p>
+    </div>
+    <div class="file f-md">
+      <p class="file-name">README.md</p>
+      <p>Setup instructions — the steps to connect this page to your own Supabase project.</p>
+    </div>
+  </div>
+
+  <h2>What happens when someone books a slot</h2>
+  <p class="section-lede">The same "step by step" idea as the page-load sequence, but for the booking action specifically.</p>
+  <div class="sequence">
+    <div class="step">
+      <div class="step-num"></div>
+      <div>
+        <h4>The page asks: which slots are already taken?</h4>
+        <p><code>app.js</code> queries the <code>available_slots</code> view — not the raw <code>bookings</code> table — and only gets back dates and times, never names or emails.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div>
+        <h4>Open slots render as buttons</h4>
+        <p>Anything not in that "taken" list is clickable. Clicking one reveals the name/email form.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div>
+        <h4>Submitting sends an INSERT to Supabase</h4>
+        <p><code>app.js</code> calls <code>supabase.from("bookings").insert(...)</code> with the name, email, date, and time.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div>
+        <h4>The database checks the rules, not the browser</h4>
+        <p>Row Level Security decides whether the insert is even allowed; a <code>unique</code> constraint on (date, time) rejects it if someone else booked that exact slot moments earlier.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div>
+        <h4>The page reflects reality</h4>
+        <p>Success or a "that slot was just taken" message either way, then the slot list reloads from the database again — so it's always showing the true current state, not a guess.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>The database rules, annotated</h2>
+  <p class="section-lede">The part of <code>schema.sql</code> that decides who can do what.</p>
+
+  <div class="code-block">
+    <div class="code-head"><span>schema.sql</span><span>SQL</span></div>
+    <pre><span class="cm">-- Turns on row-by-row permission checks for this table</span>
+<span class="kw">alter table</span> bookings <span class="kw">enable row level security</span>;
+
+<span class="cm">-- Rule 1: strangers may INSERT (submit a booking)...</span>
+<span class="kw">create policy</span> <span class="str">"anyone can create a booking"</span>
+  <span class="kw">on</span> bookings <span class="kw">for insert</span>
+  <span class="kw">to</span> anon
+  <span class="kw">with check</span> (<span class="kw">true</span>);
+
+<span class="cm">-- ...and because there is NO matching policy for SELECT,</span>
+<span class="cm">-- strangers get zero rows back if they try to read this table.</span></pre>
+  </div>
+
+  <div class="callout callout-security">
+    <p class="callout-tag">Security concept · Row Level Security</p>
+    <p>Without RLS, anyone with the public API key could run a query that lists every booking ever made — names, emails, all of it. RLS makes the <em>database itself</em> refuse that, regardless of what the frontend code does or doesn't check.</p>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><span>schema.sql</span><span>SQL</span></div>
+    <pre><span class="cm">-- A view: a "window" onto the table that only shows some columns.</span>
+<span class="cm">-- It runs with the owner's permissions, so it can see bookings</span>
+<span class="cm">-- even though the public can't query that table directly.</span>
+<span class="kw">create view</span> available_slots <span class="kw">as</span>
+  <span class="kw">select</span> slot_date, slot_time
+  <span class="kw">from</span> bookings;
+
+<span class="kw">grant select on</span> available_slots <span class="kw">to</span> anon;</pre>
+  </div>
+
+  <div class="callout callout-database">
+    <p class="callout-tag">Database concept · Views</p>
+    <p>This is how the page can show "3pm is taken" without ever exposing who took it. The view is the only door left open, and it only opens onto two columns.</p>
+  </div>
+
+  <div class="code-block">
+    <div class="code-head"><span>schema.sql</span><span>SQL</span></div>
+    <pre><span class="kw">unique</span> (slot_date, slot_time)</pre>
+  </div>
+
+  <div class="callout callout-database">
+    <p class="callout-tag">Database concept · Constraints beat race conditions</p>
+    <p>If two people click "book" on the same slot within the same second, both browsers might think it's still free. Only one <code>insert</code> can win — the database rejects the second with error code <code>23505</code>, which <code>app.js</code> catches to show "that slot was just taken."</p>
+  </div>
+
+  <h2>The two keys, and why only one is safe</h2>
+  <div class="code-block">
+    <div class="code-head"><span>app.js</span><span>JavaScript</span></div>
+    <pre><span class="kw">const</span> SUPABASE_URL = <span class="str">"https://YOUR-PROJECT-REF.supabase.co"</span>;
+<span class="kw">const</span> SUPABASE_ANON_KEY = <span class="str">"YOUR-ANON-PUBLIC-KEY"</span>;</pre>
+  </div>
+  <div class="callout callout-security">
+    <p class="callout-tag">Security concept · Public key vs. secret key</p>
+    <p>The <strong>anon key</strong> above identifies the project, not a trusted user — anyone viewing the page's source can see it, and that's fine by design. What it's allowed to do is entirely governed by the RLS policies above. The <strong>service_role key</strong>, found on the same Supabase settings page, bypasses those rules completely — it must never appear in a file like this one that ships to every visitor's browser.</p>
+  </div>
+
+  <footer>booking-demo-explainer.html · pairs with website-map.html and booking-demo/</footer>
+</div>
